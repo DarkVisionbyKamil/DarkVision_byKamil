@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DarkVision by Kamil - Profesjonalne przyciemnianie szyb</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: #fff;
+  padding-top: 90px;   /* ← DODAJ TO */
+  section {
+  scroll-margin-top: 100px;
+}
+}
+    .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 40px;
+
+  /* zamiast koloru czarnego */
+  background-image: url('studio2.png'); /* podmień na właściwą ścieżkę */
+  background-size: cover;      /* obraz wypełni cały pasek */
+  background-position: center; /* centrowanie obrazka */
+  background-repeat: no-repeat; /* nie powtarza obrazka */
+
+  border-bottom: 2px solid #e10600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  box-sizing: border-box;
+}
+
+/* LOGO – absolutnie przyklejone do lewej */
+.logo {
+  max-width: 120px;
+  transition: 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+/* MENU PO PRAWEJ W PIONIE */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1 ppx;
+  align-items: flex-end;
+}
+
+.menu a {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.55em;
+  letter-spacing: 1px;
+  color: #e10600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 0%;
+  height: 2px;
+  background: #e10600;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: #fff;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+/* przycisk */
+.cta {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #e10600;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-align: center;
+
+  animation: pulse 1.5s infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(225,6,0,0.9);
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(225,6,0,0.7); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 15px rgba(225,6,0,0.7); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(225,6,0,0.7); }
+}
+    section { padding: 60px 20px; max-width: 1000px; margin: auto; text-align: center; }
+    section h2 { color: #e10600; margin-bottom: 25px; font-size: 2em; text-align: center;}
+    .services, .benefits { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; padding: 0; }
+    .services li, .benefits li { background-color: #222;
+  border: 1px solid #2f2f2f; padding: 20px; flex: 1 1 200px; border-radius: 8px; text-align: center; }
+    
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+    .contact a { color: #e10600; text-decoration: none; font-weight: bold; }
+    footer { text-align: center; padding: 20px; background-color: #0b0b0b; color: #aaa; }
+    .social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social a {
+  color: #e10600;     /* czerwony DarkVision */
+  font-size: 32px;    /* wielkość logo */
+  transition: 0.3s;
+}
+
+.social a:hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+
+.service {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #fff;
+
+  background-size: cover;
+  background-position: center center;
+  overflow: hidden;
+}
+
+/* przyciemnienie dla czytelności */
+.service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+/* tekst nad zdjęciem */
+.service {
+  z-index: 2;
+}
+
+.service {
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.service:hover {
+  transform: scale(1.05);       /* lekko powiększa kafelek */
+  filter: brightness(1.2);      /* rozjaśnia tło zdjęcia */
+  cursor: pointer;              /* wskaźnik zmienia się na rękę */
+}
+
+.tylna {
+  background-image: url("Tyl.jpg");
+  }
+  .przednia {
+  background-image: url("Przod.jpg");
+}
+  .czolowa {
+  background-image: url("36.jpg");
+}
+  .pasek {
+  background-image: url("Pasek.jpg");
+}
+  .zmiana {
+  background-image: url("Zmiana.jpg");
+}
+ .moc{
+  background-image: url("Moc.jpg");
+}
+ 
+/* ===== ZALETA - IKONKI ===== */
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  font-size: 1.05em;
+}
+
+.benefits i {
+  color: #e10600;
+  font-size: 1.4em;
+  min-width: 24px;
+}
+  </style>
+</head>
+<body>
+<div class="top">
+  <img src="logo.png" alt="DarkVision by Kamil" class="logo">
+
+  <nav class="menu">
+  <a href="#about">O mnie</a>
+  <a href="#services">Oferta</a>
+  <a href="#benefits">Zalety</a>
+  <a href="#gallery">Realizacje</a>
+  <a href="#contact">Kontakt</a>
+
+  </a>
+</nav>
+</div>
+
+<style>
+/* header wypełnia cały ekran i flex dla centrum */
+  header {
+  padding: 40px 20px 30px;
+  background: linear-gradient(135deg, #000, #2b0000);
+  text-align: center;
+  padding: 0;
+}
+
+/* dodatkowy kontener dla treści headera */
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* tekst */
+.header-content p {
+  color: #fff;
+  font-size: 1.2em;
+  margin-bottom: 30px;
+}
+
+/* przycisk animowany */
+.cta {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #e10600;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.2em;
+
+  animation: pulse 1.5s infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(225,6,0,0.9);
+}
+
+/* animacja pulsowania */
+@keyframes pulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(225,6,0,0.7); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 15px rgba(225,6,0,0.7); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(225,6,0,0.7); }
+}
+</style>
+
+<section id="about">
+  <h2>O mnie</h2>
+  <p>Nazywam się Kamil. Moja przygoda z folią zaczęła się wiele lat temu, natomiast od roku zajmuję się profesjonalnym przyciemnianiem szyb samochodowych.
+Po wielu godzinach sprawdzania, testowania, nauki, licznych szkoleniach, otrzymaniu certyfikatów i setkach przyciemnionych szyb, oferuję usługę na najwyższym poziomie — z pełną odpowiedzialnością za jakość i efekt końcowy.
+Specjalizuję się wyłącznie w przyciemnianiu szyb, dlatego stworzyłem miejsce typowo pod tę usługę. Odpowiednie warunki pozwalają mi działać szybko, precyzyjnie i bez kompromisów.
+Korzystam wyłącznie z profesjonalnych folii z atestem ABG, które gwarantują świetny wygląd, trwałość na lata i zgodność z przepisami również za granicą.
+Każdemu klientowi doradzam odpowiedni stopień przyciemnienia, dopasowany do jego oczekiwań i stylu auta. Zależy mi nie tylko na efekcie wizualnym, ale przede wszystkim na pełnym zadowoleniu klienta.</p>
+</section>
+
+<section id="services">
+  <h2>Oferta</h2>
+
+  <ul class="services">
+    <li class="service tylna">
+      Przyciemnianie szyb tylnych
+    </li>
+  </ul>
+  
+    <ul class="services">
+    <li class="service przednia">
+      Przyciemnianie szyb przednich
+    </li>
+  </ul>
+  
+      <ul class="services">
+    <li class="service czolowa">
+      Przyciemnianie szyby czołowej folią chameleon
+    </li>
+  </ul>
+  
+        <ul class="services">
+    <li class="service pasek">
+      Montaż paska przeciwsłonecznego na szybie czołowej 
+    </li>
+  </ul>
+  
+        <ul class="services">
+    <li class="service zmiana">
+      Wymiana niepoprawnie założonej lub zużytej niskiej jakości folii
+    </li>
+  </ul>
+  
+          <ul class="services">
+    <li class="service moc">
+      Przyciemnienie w mocniejszym stopniu fabrycznie przyciemnionych szyb
+    </li>
+  </ul>
+</section>
+
+<section id="benefits">
+  <h2>Zalety przyciemniania szyb</h2>
+  <ul class="benefits">
+    <li>🛡️ Ochrona przed promieniowaniem UV</li>
+    <li>🕶️ Większa prywatność w samochodzie</li>
+    <li>⛽ Mniejsze spalanie</li>
+    <li>🌡️ Zmniejszenie nagrzewania wnętrza latem</li>
+    <li>🚘 Lepszy wygląd auta</li>
+    <li>⛱️ Ochrona tapicerki przed blaknięciem</li>
+  </ul>
+</section>
+
+<section id="gallery">
+  <h2>Realizacje</h2>
+  <div class="gallery">
+<img src="1.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="2.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="3.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="4.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="5.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="6.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="7.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="8.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="9.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="10.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="11.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="12.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="13.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="14.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+    <img src="15.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="16.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+ <img src="17.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="18.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="19.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+<img src="20.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="21.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="22.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="23.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+     <img src="24.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="25.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="26.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="27.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="28.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="29.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="30.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="31.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="32.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="33.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="34.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="35.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+          <img src="36.jpg"
+     alt="Mercedes po przyciemnianiu szyb">
+</div>
+
+</section>
+<div id="lightbox">
+  <img id="lightbox-img">
+</div>
+<section id="contact" class="contact">
+  <h2>Kontakt</h2>
+  <p><strong>DarkVision by Kamil</strong></p>
+  <p>Sarny Małe (4 km od Lewina Brzeskiego)</p>
+  <p>Telefon: <a href="tel:607308545">607 308 545</a></p>
+  <p>Lokalizacja: <a href="https://maps.app.goo.gl/JJhP67rrQSfBXZCC6?g_st=ac" target="_blank">Google Maps</a></p>
+  <div class="social">
+  <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+  <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+    <i class="fa-brands fa-facebook"></i>
+  </a>
+</div>
+
+</section>
+
+<footer>
+  © 2026 DarkVision by Kamil | www.darkvisionbykamil.pl
+</footer>
+
+<script>
+  const images = document.querySelectorAll(".gallery img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  images.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightboxImg.src = img.src;
+    });
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+</script>
+</body>
+</html>
